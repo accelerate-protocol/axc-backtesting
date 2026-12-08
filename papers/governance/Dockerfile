@@ -1,18 +1,42 @@
-FROM node:latest
+# ---------- Build stage ----------
+FROM node:22-alpine AS builder
+
 WORKDIR /app
-RUN apt-get update \
-  && apt-get install --yes --no-install-recommends python3 python-is-python3 python3-pip \
-  && rm -rf /var/lib/apt/lists/* \
-  && pip install --no-cache-dir --break-system-packages mystmd \
-  && npm install -g serve \
-  && npm cache clean --force \
-  && rm -rf /root/.npm \
-  && adduser --disabled-password --gecos '' appuser \
-  && chown -R appuser:appuser /app
-COPY startup.sh .
-USER appuser
-EXPOSE 3000
 
-CMD ["bash", "./startup.sh"]
+# Install Python only for splitfile.py
+RUN apk add --no-cache python3 py3-pip
 
+# Install build dependencies (mystmd)
+RUN pip install --no-cache-dir --break-system-packages mystmd
 
+# Copy source files
+COPY source.md splitfile.py axc.png ./
+COPY en/ ./en/
+COPY zh/ ./zh/
+
+# Split source into language directories
+RUN ./splitfile.py source.md --delimiter "%%" --overwrite --lang en && \
+    ./splitfile.py source.md --delimiter "%%" --overwrite --lang zh
+
+# Build HTML for both languages
+RUN cd en && npx mystmd build --html && cd .. && \
+    cd zh && npx mystmd build --html && cd ..
+
+# ---------- Runtime stage ----------
+FROM alpine:latest
+
+# Install nginx
+RUN apk add --no-cache nginx
+
+# Copy nginx config (goes inside http context)
+COPY nginx.conf /etc/nginx/http.d/default.conf
+
+# Copy built HTML files
+COPY --from=builder /app/en/_build/html /usr/share/nginx/html/en
+COPY --from=builder /app/zh/_build/html /usr/share/nginx/html/zh
+
+# Expose ports
+EXPOSE 3000 3001
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]
