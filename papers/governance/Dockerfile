@@ -1,9 +1,9 @@
-FROM python:latest
+FROM node:latest
 WORKDIR /app
 RUN apt-get update \
-  && apt-get install --yes --no-install-recommends nodejs npm git \
+  && apt-get install --yes --no-install-recommends python3 python-is-python3 python3-pip \
   && rm -rf /var/lib/apt/lists/* \
-  && pip install --no-cache-dir mystmd \
+  && pip install --no-cache-dir --break-system-packages mystmd \
   && npm install -g serve \
   && npm cache clean --force \
   && rm -rf /root/.npm \
