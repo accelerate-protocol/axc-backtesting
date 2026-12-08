@@ -13,12 +13,14 @@ project:
       children:  
            \- file: 21\_vault\_issuance\_sdk.md  
            \- file: 22\_liquidity\_sdk.md  
-    \- title: Legal and compliance  
+    \- title: Legal  
       children:  
-          \- file: 40\_user\_rights.md  
-          \- file: 42\_investor\_rights.md  
-          \- file: 44\_legal.md  
-          \- file: 45\_legal\_whitelist.md  
+           \- file: 30\_legal\_permissionless.md  
+           \- file: 32\_legal\_whitelist.md            
+           \- file: 40\_user\_rights.md  
+           \- file: 42\_investor\_rights.md  
+    \- Compliance:  
+      children:  
           \- file: 46\_amlkyc.md  
           \- file: 48\_reporting.md  
     \- title: Technology  
@@ -61,24 +63,23 @@ To get started with the AXC protocol go to our website at
 
 ### **Deposit funds** 
 
-* Go to the Vaults section.  
-* Select vault product.   
+* Onboard to whitelist distributor (non custodial platforms).  
+* Select vault product on whitelist vendor’s dapp.   
 * Review vault product’s specifications, overview, key facts, dashboard and monthly attestation reports.  
-* Connect your self custodial wallet for permissionless vault.  
+* Connect your self custodial wallet to the permissionless vault.  
 * Deposit USDT/USDC into vaults.   
 * Review terms and conditions and the product descriptions.  
-* Receive RWA vault token.  
-* Go to the Portfolio section and review your positions. 
+* Receive an RWA vault token held in your self-custodial wallet.  
+* Go to the Portfolio section or your own wallet to review your positions. 
 
 ### **Withdrawing funds** 
 
-* Go to the Vaults section.  
-* Select vault product.   
+* Sign in to whitelist distributor (non custodial platforms).  
+* Select vault product on whitelist vendor’s dapp.   
 * Review vault product’s specifications, overview, key facts, dashboard and monthly attestation reports.  
-* Connect your self custodial wallet for permissionless vault  
+* Connect your self custodial wallet for permissionless vault.  
 * Withdrawal RWA vault token from vaults.  
-* Choose between Standard or Instantaneous v1 withdrawals. Standard withdrawals settle quarterly or weekly, depending on the vault product. Instantaneous v1 withdrawals settle immediately, however, capacity is limited based on the vault product.  
-* Receive USDT/USDC. 
+* Receive USDT/USDC in your own wallet. 
 
 ## **AXC protocol permissioned (whitelist) products (Distribution Assets)**
 
@@ -86,23 +87,24 @@ To get started with the AXC protocol go to our website at
 
 ### **Deposit funds** 
 
-* Onboard to whitelist distributor (Hong Kong VATP licensed Platforms).  
-* Select vault product on whitelist vendor’s dapp.   
+* Onboard to whitelist distributor (Licensed Platforms).  
+* Select vault product on whitelist vendor’s platform.   
 * Review vault product’s specifications, overview, key facts, dashboard and monthly attestation reports.  
-* Deposit fiat currencies or USDT/USDC into vaults.   
+* Deposit fiat currencies or USDT/USDC into the platform’s account then into the vaults.   
 * Review terms and conditions and the product descriptions.  
-* Receive both fund share and RWA vault token.  
+* Receive both fund shares and an RWA vault token in your account, held in custody by a licensed platform.  
 * Go to the Portfolio section and review your positions. 
 
 ### **Withdrawing funds** 
 
-* Onboard to whitelist distributor.  
+* Sign in to the whitelist distributor app.   
 * Select vault product.   
 * Review vault product’s specifications, overview, key facts, dashboard and monthly attestation reports.  
-* Connect your self custodial wallet for permissionless vault  
 * Withdrawal RWA vault token from vaults.  
 * Standard withdrawals settle quarterly or weekly, depending on the vault product.  
-* Receive fiat currencies or USDT/USDC. 
+* Receive fiat currencies or USDT/USDC via your bank or wallet. 
+
+%%disabled-gyt
 
 %%disabled-gyt
 
@@ -282,24 +284,24 @@ Relative Value Strategies: Exploits pricing inefficiencies between related asset
 
 ## **Overview**
 
-The AXC Vault Issuance SDK provides tokenisation infrastructure for creating and administering both open end and closed end investment funds, with or without maturity sddates. It connects issuer-facing applications with backend workflow services, transaction-signing infrastructure and on-chain asset contracts. 
+The AXC Vault Issuance SDK provides tokenisation infrastructure for creating and administering both open end and closed end tokenised investment products and other RWA DeFi structured products. It is designed to connect issuer facing applications with backend workflow services, transaction-signing infrastructure and on-chain asset contracts. 
 
 The toolkit covers three operational areas:
 
-* **Issuance:** Configure investment products and deploy asset contracts through predefined factories.  
+* **Issuance:** Configure investment products or a RWA DeFi structured products and deploy asset contracts through predefined factories  
 * **Administration:** Manage platform users, submit valuation inputs and initiate token issuance.  
 * **Execution:** Translate authorised business instructions into blockchain transactions using an internal signing service.
 
 ## **1: Architecture**
 
-* **High Level workflow:** The issuer or administrator authenticates with a wallet and submits an operation request through the frontend management interface. The request passes through the NGINX reverse proxy to the middleware, which coordinates the workflow and invokes data system for calculations and internal approvals. Once approved, the token engine prepares the blockchain transaction, obtains a signature from the MPC signing service using the internal execution account, and submits it to the target blockchain. Depending on the operation, the transaction interacts with a contract factory to deploy an asset contract or with an existing asset contract to manage ownership, permissions or template-specific product logic.  
-* **Authentication, authorisation and signing:** Authentication: Establish who is interacting with the application. Authorisation: Determine whether that user may request a particular operation. Transaction signing: Authorise execution through the internal blockchain account. On-chain enforcement: Validate the transaction against contract-level permissions and rules. In the described implementation, users authenticate with their own wallets, while administrative transactions are submitted through an internal execution account.
+* **High Level workflow:** The issuer or administrator authenticates with a wallet and submits an operation request through the frontend management interface. The request passes through the NGINX reverse proxy to the middleware, which coordinates the workflow and invokes a data system for calculations and internal approvals. Once approved, the token engine prepares the blockchain transaction, obtains a signature from the MPC signing service using the internal execution account, and submits it to the target blockchain. Depending on the operation, the transaction interacts with a contract factory to deploy an asset contract or with an existing asset contract to manage ownership, permissions or template-specific product logic.  
+* **Authentication, authorisation and signing:** Authentication, establish who is interacting with the application. Authorisation, determine whether that user may request a particular operation. Transaction signing, authorise execution through the internal blockchain account. On-chain enforcement, validate the transaction against contract-level permissions and rules. In the described implementation, users authenticate with their own wallets, while administrative transactions are submitted through an internal execution account.
 
 ## **2: Backend Components**
 
 * **Token Engine:** The token engine is the blockchain execution component. It receives instructions from middleware and submits the corresponding operations to the selected network. Described responsibilities: Receive instructions for contract deployment and asset administration. Translate instructions into blockchain-specific calls. Coordinate signing through the internal execution account. Submit transactions that update on-chain state.  
-* **Smart Contract Templates and Factories:** Factory contracts to create asse contracts and connect them to the wider infrastructure. A template defines the behaviour of a supported product type. A factory creates instances of that tem**plate. An asset contract represents an individual issued product.**  
-* **Multi-Party Computation Security Module:** The security module manages signing authority for the internal execution account. Under the described model: A user authenticates through the frontend. The application determines whether the requested operation is permitted. The backend prepares the blockchain transaction. The signing service authorises that transaction. The token engine submits it to the network. This arrangement allows application-user access to change without necessarily changing the internal execution address.
+* **Smart Contract Templates and Factories:** Factory contracts to create asset contracts and connect them to the wider infrastructure. A template defines the behaviour of a supported product type. A factory creates instances of that template. An asset contract represents an individual issued product.  
+* **Multi-Party Computation Security Module:** The security module manages signing authority for the internal execution account. The issuer configures the rules and parameters. The application determines whether the requested operation is permitted. The backend prepares the blockchain transaction. The signing service authorises that transaction. The token engine submits it to the network. This arrangement allows application issuer access to change without necessarily changing the internal execution address.
 
 ## **3: Data System** 
 
@@ -309,19 +311,13 @@ The toolkit covers three operational areas:
 
 **4: Smart Contracts and Deployment** 
 
-* **Asset Configuration:** Asset configuration includes the asset name, tag, description and image; custodian information; links to fund or asset documents; a fixed-term or perpetual duration; product type; financing structure ; blockchain network (BNB or Base); distribution frequency (monthly, quarterly or yearly); an adjustable vault-allocation fraction; public or private access; subscription and redemption windows; and, for the described fund workflow, monthly pricing and quarterly redemptions. Access and transfer policies.   
+* **Asset Configuration:** Asset configuration includes the asset name, tag, description and image; custodian information; links to fund or asset documents; a fixed-term or perpetual duration; product type; financing structure ; blockchain network (BNB or Base); distribution frequency (monthly, quarterly or yearly); an option to configure adjustable vault allocation fraction that combines portfolio construction and programmatic rebalancing through a single onchain vault token; public or private access; subscription and redemption windows; and, for the described fund workflow, monthly pricing and quarterly redemptions. Access and transfer policies.   
 * **Subscription and Redemption:** Applicable NAV and valuation timestamp. Subscription and redemption cut-off times. Fees, precision and rounding. Request acceptance and cancellation rules. Minting, burning or escrow behaviour. Partial fulfilment and insufficient-liquidity handling. Settlement status and reconciliation.
 
 **5: Management Interface**
 
-* **User Administration:** The management interface allows authorised operators to add and remove users.Platform administrators. Issuance operators. Valuation submitters. Approval authorities. Investors and eligible wallets.  
-* **NAV Input and Calculation:** Input underlying fund-value, such as monthly asset holdings, and calculates pricing on-chain. Asset identifier. Valuation date and effective period. Valuation currency. Relevant fund values and share count. Calculated or approved NAV per share. Methodology version. Supporting evidence. Approval status. Reference to any superseded record.
-
-## **6: Supporting Infrastructure**
-
-* **NGINX Reverse Proxy:** The infrastructure includes NGINX configuration for routing external requests to internal modules. NGINX supports this through its reverse-proxy functionality. ([nginx.org](https://nginx.org/en/docs/http/ngx_http_proxy_module.html?utm_source=openai))  
-* **Deployment documentation should identify:** Public routes and their upstream services. TLS configuration. Request-size and timeout limits. Rate limits.Trusted proxy-header handling. Logging and sensitive-data redaction. Routing through NGINX should not be treated as a substitute for application-level authorisation.  
-* **Deployment Scripts:** Deployment scripts are included, but their commands and supported environments were not supplied. Runtime and infrastructure prerequisites. Required environment variables. Database initialisation and migrations.RPC and network configuration. Signer provisioning.Factory deployment and address registration.Service startup order and health checks. Upgrade, rollback and recovery procedures.
+* **User Administration:** The management interface allows authorised operators to add and remove users, platform administrators, issuance operators, valuation submitters, approval authorities and eligible wallets.  
+* **NAV Input and Calculation:** Input underlying fund-value, such as monthly asset holdings, monthly NAV, share count, NAV per share and calculates pricing onchain. 
 
 %%22\_liquidity\_sdk.md
 
@@ -329,12 +325,12 @@ The toolkit covers three operational areas:
 
 ## **1\. Overview**
 
-AXC’s Instantaneous Liquidity Framework SDK provides a liquidity management layer for tokenised alternative assets. It is designed to support atomic on-chain deposits and withdrawals when sufficient liquidity is available, while accommodating the longer settlement cycles of the underlying investments.
+AXC’s Instantaneous Liquidity Framework SDK provides a liquidity management layer for open end and closed end tokenised investment products and other RWA DeFi structured products. It is designed for vault issuers to support atomic on-chain deposits and withdrawals when sufficient liquidity is available, while accommodating the longer settlement cycles of the underlying investments.
 
 The framework combines three mechanisms:
 
 * **Internal netting:** Incoming deposits offset withdrawal requests, reducing the need to liquidate underlying assets.  
-* **Liquidity reserves:** An issuer-configured allocation provides capital for immediate withdrawals.  
+* **Liquidity reserves:** An issuer configured allocation provides capital for immediate withdrawals.  
 * **Discounted liquidity:** Planned mechanisms allow participating funds or whitelisted liquidity providers to offer immediate settlement at a discount when reserve liquidity is insufficient.
 
 The framework currently applies only to assets distributed on a permissionless basis. Whitelisting liquidity providers is a separate participation control and does not imply that asset transfers are permissioned.
@@ -345,45 +341,41 @@ The framework currently applies only to assets distributed on a permissionless b
 
 | Term | Definition |
 | ----- | ----- |
-| **Asset token** | The token represents an interest in the supported alternative-asset product. |
+| **Vault token** | The token represents an interest in the supported alternative-asset product. |
 | **Settlement asset** | The asset accepted for deposits and paid out on withdrawals; supported assets remain to be specified. |
 | **Liquidity reserve** | Capital allocated to servicing withdrawals without waiting for underlying-asset redemption. |
 | **Internal netting** | Using incoming deposit liquidity to satisfy withdrawal demand before deploying the remaining capital. |
 | **Instantaneous withdrawal** | A withdrawal settled through immediately executable liquidity. |
 | **Queued withdrawal** | A withdrawal request awaiting sufficient settlement liquidity. |
-| **Discounted exit** | An exchange of asset tokens or an eligible redemption claim, if supported for immediate payment below a specified reference value. |
+| **Discounted exit** | An exchange of vault tokens or an eligible redemption claim, if supported for immediate payment below a specified reference value. |
 
-**3\. Component: Liquidity Reserve**
+## **3\. Component: Internal Netting**
+
+* **Internal netting:** Uses incoming deposits to meet withdrawal demand before deploying residual capital into the underlying assets.  
+* **Illustrative flow:** A depositor supplies the settlement asset. The protocol evaluates eligible withdrawal obligations. Available incoming funds offset those obligations. Remaining funds are allocated between the reserve and underlying investments according to the configured policy. Example**:** If incoming deposits total 100,000 units and eligible withdrawals total 60,000 units, netting can use 60,000 units to satisfy withdrawals, leaving 40,000 units for allocation before fees and other adjustments. This example illustrates cash flow netting only. It does not specify token pricing, issuance quantities or queue priority.  
+* **Implementation requirement:** Specify whether netting occurs within individual transactions, through periodic batches or through an external operator.
+
+**4\. Component: Liquidity Reserve**
 
 * **Reserve allocation:** Incoming deposits first enter the liquidity management layer before capital is deployed into underlying investments. Issuers can configure an allocation to the liquidity reserve. For example, an issuer may allocate 10% of incoming deposits to the reserve and deploy the remainder according to the product’s investment strategy, after accounting for withdrawal obligations. The 10% allocation is illustrative, not a protocol-wide requirement.  
-* **Custom parameter implementation:** A percentage of each incoming deposit. A target percentage of total product assets. A minimum reserve requirement. A combination of these policies.  
+* **Custom parameter implementation:** A percentage of each incoming deposit. A target percentage of total product assets. A minimum reserve requirement.   
 * **Reserve composition:** The proposed design permits reserve capital to be held in a separate vault, potentially using instruments such as tokenised Treasury products or on-chain lending positions. Recommended accounting rule: Distinguish total reserve value from liquidity that can actually be withdrawn and delivered during the settlement transaction.  
 * **Reserve replenishment:** The reserve is replenished through new deposits available for netting. Proceeds from underlying-asset redemptions or permitted liquidations. Withdrawals from reserve investments, where executable. The allocation of replenished funds between queued obligations, new withdrawals and investment deployment remains an execution-policy decision to be specified.
-
-## **4\. Component: Internal Netting**
-
-* **Internal netting:**  Uses incoming deposits to meet withdrawal demand before deploying residual capital into the underlying assets.  
-* **Illustrative flow:** A depositor supplies the settlement asset. The protocol evaluates eligible withdrawal obligations.Available incoming funds offset those obligations. Remaining funds are allocated between the reserve and underlying investments according to the configured policy. Example**:** If incoming deposits total 100,000 units and eligible withdrawals total 60,000 units, netting can use 60,000 units to satisfy withdrawals, leaving 40,000 units for allocation before fees and other adjustments. This example illustrates cash flow netting only. It does not specify token pricing, issuance quantities or queue priority.  
-* **Implementation requirement:** Specify whether netting occurs within individual transactions, through periodic batches or through an external operator.
 
 ## **5\. Component: Withdrawal Processing and Redemption Queue**
 
 * **Instantaneous withdrawals are settled against available liquidity:** If liquidity is sufficient, the request can follow the immediate-settlement path. If aggregate demand exceeds available capacity, the excess enters the redemption queue. The supplied design does not yet establish whether an individual request can be partially fulfilled. The final implementation must define whether it: Settles the available portion and queues the remainder; or Queues the entire request when full settlement is unavailable.  
-* **Queued withdrawals:** Queued requests await replenishment from underlying-asset redemption or other permitted liquidity sources. Queue entry is **not** completed settlement. Users and integrators must be able to distinguish: A request being accepted. Liquidity becoming available. Payment being completed.  
+* **Queued withdrawals:** Queued requests await replenishment from underlying-asset redemption or other permitted liquidity sources. Queue entry is not completed settlement. Users and integrators must be able to distinguish: A request being accepted. Liquidity becoming available. Payment being completed.  
 * **Queue policies:** Priority, FIFO, pro rata or another allocation method. Pricing, NAV or reference price applied at request, approval or settlement. Token handling, Whether tokens are locked, transferred or burned. Partial settlement, Whether a request can settle in multiple portions. Cancellation, Whether and when an unsettled request can be cancelled. Payment, Automatic distribution or a separate claim transaction. Liquidity allocation, Whether queued requests take priority over new immediate withdrawals.   
 * **Product-specific timelines:** Standard and instantaneous-withdrawal requests may have different settlement rules. Integrators should refer to the Deposit and Withdrawal Timelines section of the relevant product documentation. The relationship between the standard-withdrawal queue and the instantaneous-withdrawal overflow queue requires confirmation.
 
-## **6\. Planned Component: Dynamic Liquidity Mechanisms**
+## **6\. Discounted Liquidity Mechanisms**
 
-AXC is developing additional execution paths for periods when reserve liquidity is insufficient.
-
-The objective is to increase the availability of immediate exits, not to guarantee that every request will find a counterparty.
-
-* **Dutch Auction Mechanism:** The proposed auction mechanism adjusts the offered exit price over time to attract liquidity providers. A holder accepts a minimum price or maximum discount, and participating counterparties may fill the request within those limits. Parameters to define. Reference price and its freshness requirements.Starting and maximum discount. Discount progression. Auction duration and expiry. Partial-fill rules. Cancellation rights. Settlement asset. The draft links discount progression to the time required to satisfy pending withdrawals. The implementation must clarify whether this means elapsed auction time, estimated redemption time or another measurable input. Design constraint: An auction changes the offered price; settlement still requires a funded participant to accept it.  
+* **Dutch Auction Mechanism:** This additional execution paths for periods when reserve liquidity is insufficient. The objective is to increase the availability of immediate exits, not to guarantee that every request will find a counterparty. The proposed auction mechanism adjusts the offered exit price over time to attract liquidity providers. A holder accepts a minimum price or maximum discount, and participating counterparties may fill the request within those limits. Parameters to define. Reference price and its freshness requirements.Starting and maximum discount. Discount progression. Auction duration and expiry. Partial-fill rules. Cancellation rights. Settlement asset. The draft links discount progression to the time required to satisfy pending withdrawals. The implementation must clarify whether this means elapsed auction time, estimated redemption time or another measurable input. Design constraint: An auction changes the offered price; settlement still requires a funded participant to accept it.  
 * **Direct Fund Liquidity:** Under this proposed mechanism, the underlying fund provides immediate liquidity at a predetermined discount. The implementation must specify whether the transaction is: A fund redemption. A token repurchase. A transfer to a designated fund-controlled liquidity account. These alternatives should not be presented as interchangeable SDK operations. Fund participation, available capacity, pricing and settlement authority must be explicitly configured.  
 * **Whitelisted Liquidity Providers:** Whitelisted liquidity providers may supply immediate payment in exchange for asset tokens or eligible redemption claims. Under the proposed model, the provider accepts the waiting period associated with the underlying redemption cycle in exchange for discounted acquisition. This as a potential return opportunity, not guaranteed arbitrage. The transaction’s economics depend on subsequent proceeds, timing and costs. Parameters to define; Provider eligibility and revocation. Quote submission and expiry. Available funding. Minimum user proceeds. Transfer of tokens or redemption rights. Atomic settlement conditions.
 
-## **7\. SDK Responsibilities**
+## **8\. SDK Responsibilities**
 
 The following describes the recommended integration surface, not existing method names.
 
@@ -399,6 +391,14 @@ The following describes the recommended integration surface, not existing method
 | Transaction tracking | Distinguish submission, confirmation, queue acceptance and completed payment |
 
 * **Execution controls:** Applications should obtain explicit user authorisation for: Minimum acceptable proceeds. Maximum permitted discount. Transaction or quote expiry. Partial fulfilment. Queue fallback.
+
+# **DeFi integration SDK (coming soon)**
+
+## **1\. Overview**
+
+AXC’s DeFi integration SDK provides a modular SDK API for open end and closed end tokenised investment products and other RWA DeFi structured products to integrate with DeFi. It is designed for vault issuers to deploy and integrate with permissionless DEX (Decentralised Exchanges) and dApps (Decentralised applications). 
+
+ 
 
 %%disabled6.md
 
@@ -801,43 +801,17 @@ $Fun{d}_{share}=\frac{Toke{n}_{share}}{Toke{n}_{supply}}*\frac{Valu{e}_{onchain}
 **提示：** 已为您生成内容摘要。如需进一步将此完整方案导出为正式的 Google 文档，请确认您的账号权限。
 
 %  
-%%40\_user\_rights.md
+%%30\_legal\_permissionless.md
 
-# **User** 
-
-Eligible to participate in AXC Permissionless products (classified as distributed assets under the RWA.xyz framework).
-
-A user may be a natural person, a legal entity, or a smart contract wallet with no legal personhood. Token holders are not required to complete AML/KYC or wallet address whitelisting. However, all on-chain wallets must pass BlockSec Phalcon's KYT (Know Your Transaction) and KYA (Know Your Address) compliance checks before being approved to hold or receive tokens.
-
-The legal relationship between the token holder and the issuer is governed by the General Terms and Conditions and applicable laws, with limited legal recourse. There is no trust, fiduciary, or beneficial ownership relationship between the user and the token issuer. Users gain indirect economic exposure to the performance of the underlying assets. 
-
-The token issuer undertakes to deploy funds into the specified underlying investments. Tokenholder rights are analogous to those of a structured product investor or a limited partner in a fund including entitlement to a pro-rata share of underlying assets in the event of liquidation. The token issuer remains subject to applicable anti-fraud and anti-scam laws.
-
-Tokens carry no restrictions on transferability and no right of conversion against the issuer. Users deposit and withdraw cryptocurrencies in exchange for tokens.
-
-%%42\_investor\_rights.md
-
-# **Investor**
-
-Eligible to participate in AXC Permissioned products (distributed assets under the RWA.xyz framework). Currently available only to investors located in supported jurisdictions.
-
-An investor must be a legal person qualifying as a Professional Investor or Accredited Investor under the applicable jurisdiction (for example, a natural person or corporation). All investors must complete AML/KYC verification, fund admin registration and wallet address whitelisting before being approved to hold or receive tokens. 
-
-The legal relationship between the investor and the token issuer is governed by a legal contract addendum and the General Terms and Conditions, with strong legal recourse. Investors directly participate in the economic performance of the underlying assets.
-
-Investor rights include the legal right to convert tokens to cash, creditor rights against the token issuer including the right to force involuntary administration, and entitlement to a pro-rata share of underlying assets in the event of liquidation. All legal rights are enforceable via arbitration award through an internationally recognized arbitration panel. The token issuer remains subject to applicable anti-fraud and anti-scam laws.
-
-Tokens are restricted to be transferred to other whitelist token holders who have completed AML/KYC verification, fund admin registration and wallet address whitelisting. Investors must deposit and withdraw fiat currencies in exchange for tokens. 
-
-%%44\_legal.md
-
-# **Legal structure** 
+# **Legal structure (Permissionless)**
 
 ## **Permissionless (Distributed assets)** 
 
 ## **Overview**
 
-The legal architecture is designed to grant permissionless token holders direct economic exposure to the returns of the underlying assets, as well as access to the value of the assets in the event of liquidation, with institutional-grade bankruptcy remoteness, segregation and liquidation rights all while minimizing regulatory friction.
+AXC services two types of tokens: permissionless tokens and whitelisted tokens.  This section describes the legal structure for our permissionless tokens.  Permissionless tokens are designed for maximum liquidity and tradability, and the legal structure involves placing assets within a Marshall Islands SPV, with a Cayman Islands entity servicing the tokens.
+
+This legal architecture is designed to grant permissionless token holders direct economic exposure to the returns of the underlying assets, as well as access to the value of the assets in the event of liquidation, with institutional-grade bankruptcy remoteness, segregation and liquidation rights all while minimizing regulatory friction.
 
 The basic legal and entity architecture of the AXC permissionless token (distributed asset) is as follows:
 
@@ -890,15 +864,19 @@ While the tokens do not grant direct equity ownership or voting rights in the un
 
 The exact remedies available to token holders in case of liquidation is determined by cross-jurisdictional case law (see Penta Investment Advisers Ltd v Allied Weli Development Ltd \[2017\] HKCA 289; CACV 58/2016 ).  Please consult a legal professional for advice for your specific situation.
 
-%%45\_legal\_whitelist.md
+%%32\_legal\_whitelist.md
 
 # **Legal structure (Whitelist)**
 
-## **Permissioned (Distributed assets)** 
+## **Permissioned (Representational assets)** 
 
 ## **Overview**
 
-The legal architecture is designed to grant permissioned (whitelist) token holders direct economic performance to the returns of the underlying assets, as well as access to the value of the assets in the event of liquidation, with institutional-grade bankruptcy remoteness, segregation and liquidation rights all while minimizing regulatory friction with strong legal recourse.
+AXC services two types of tokens: permissionless tokens and whitelisted tokens.  This section describes the legal structure for our whitelisted tokens.  Permissioned whitelist tokens are designed for regulatory compliance and compatibility with traditional institutional finance practices, while allowing traditional institutions to take advantage of defi technology.
+
+Whitelist tokens have no independent legal existence and can be regarded as tokenized non-negotiable account records, and are subject to all restrictions and compliance requirements of the underlying asset. The legal structure involves a Cayman Islands entity issuing and servicing the tokens to reflect the holdings based on information provided by the managers of the underlying asset.
+
+This legal architecture is designed to allow permissioned (whitelist) token holders to interact with decentralized finance systems such as permissioned collateralized liquidity and loan pools, while maximizing regulatory compliance and minimizing regulatory friction.  Because the tokens are essentially tokenized account statements and are non-negotiable, the risks of theft and fraud are greatly reduced. 
 
 The basic legal and entity architecture of the AXC permissioned token (distributed asset) is as follows:
 
@@ -919,6 +897,34 @@ For the permissionless tokens, the relationships between the entities, the servi
 | Contractual Right | Token holders and Licensed Virtual Asset Exchange or Licensed Broker Dealer | Standard qualified investor fund subscription and redemption agreement  |
 | Blockchain services Contract | Licensed Virtual Asset Exchange or Licensed Broker Dealer and Blockchain service provider | Permits the Blockchain service provider to provide services to Licensed Virtual Asset Exchange or Licensed Broker Dealer  |
 | Standard broker dealer contract  | Custodian and Underlying Manager  | Brokerage relationship for subscription and redemption |
+
+%%40\_user\_rights.md
+
+# **User** 
+
+Eligible to participate in AXC’s Permissionless products (classified as distributed assets under the RWA.xyz framework).
+
+A user may be a natural person, a legal entity, or a smart contract wallet with no legal personhood. Token holders are not required to complete AML/KYC or wallet address whitelisting. However, all on-chain wallets must pass BlockSec Phalcon's KYT (Know Your Transaction) and KYA (Know Your Address) compliance checks before being approved to hold or receive tokens.
+
+The legal relationship between the token holder and the issuer is governed by the General Terms and Conditions and applicable laws, with limited legal recourse. There is no trust, fiduciary, or beneficial ownership relationship between the user and the token issuer. Users gain indirect economic exposure to the performance of the underlying assets. 
+
+The token issuer undertakes to deploy funds into the specified underlying investments. Tokenholder rights are analogous to those of a structured product investor or a limited partner in a fund including entitlement to a pro-rata share of underlying assets in the event of liquidation. The token issuer remains subject to applicable anti-fraud and anti-scam laws.
+
+Tokens carry no restrictions on transferability and no right of conversion against the issuer. Users deposit and withdraw cryptocurrencies in exchange for tokens.
+
+%%42\_investor\_rights.md
+
+# **Investor**
+
+Eligible to participate in AXC Permissioned products (distributed assets under the RWA.xyz framework). Currently available only to investors located in supported jurisdictions.
+
+An investor must be a legal person qualifying as a Professional Investor or Accredited Investor under the applicable jurisdiction (for example, a natural person or corporation). All investors must complete AML/KYC verification, fund admin registration and wallet address whitelisting before being approved to hold or receive tokens. 
+
+The legal relationship between the investor and the token issuer is governed by a legal contract addendum and the General Terms and Conditions, with strong legal recourse. Investors directly participate in the economic performance of the underlying assets.
+
+Investor rights include the legal right to convert tokens to cash, creditor rights against the token issuer including the right to force involuntary administration, and entitlement to a pro-rata share of underlying assets in the event of liquidation. All legal rights are enforceable via arbitration award through an internationally recognized arbitration panel. The token issuer remains subject to applicable anti-fraud and anti-scam laws.
+
+Tokens are restricted to be transferred to other whitelist token holders who have completed AML/KYC verification, fund admin registration and wallet address whitelisting. Investors must deposit and withdraw fiat currencies in exchange for tokens. 
 
 %%46\_amlkyc.md
 

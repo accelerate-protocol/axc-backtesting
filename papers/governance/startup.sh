@@ -23,7 +23,7 @@ fi
 
 pushd en
 cp ../*.png .
-npx myst build --html
+npx mystmd build --html
 npx serve --cors _build/html/ -l tcp://0.0.0.0:3000 &
 popd
 ./splitfile.py source.md --delimiter "%%" --overwrite --lang zh
