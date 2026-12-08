@@ -19,7 +19,7 @@ project:
            \- file: 32\_legal\_whitelist.md            
            \- file: 40\_user\_rights.md  
            \- file: 42\_investor\_rights.md  
-    \- Compliance:  
+    \- title: Compliance:  
       children:  
           \- file: 46\_amlkyc.md  
           \- file: 48\_reporting.md  
@@ -103,8 +103,6 @@ To get started with the AXC protocol go to our website at
 * Withdrawal RWA vault token from vaults.  
 * Standard withdrawals settle quarterly or weekly, depending on the vault product.  
 * Receive fiat currencies or USDT/USDC via your bank or wallet. 
-
-%%disabled-gyt
 
 %%disabled-gyt
 
