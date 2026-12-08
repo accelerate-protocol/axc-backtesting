@@ -19,7 +19,7 @@ project:
            \- file: 32\_legal\_whitelist.md            
            \- file: 40\_user\_rights.md  
            \- file: 42\_investor\_rights.md  
-    \- title: Compliance:  
+    \- title: Compliance  
       children:  
           \- file: 46\_amlkyc.md  
           \- file: 48\_reporting.md  
