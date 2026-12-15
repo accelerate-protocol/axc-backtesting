@@ -1,6 +1,7 @@
 # AXC Documentation
 
 # To modify docs
+* clone this repo
 * edit the AXC master copy on google docs
 * save the file onto sources.md in this directory
 * run ./startup.sh  - This will create a local copy where you can edit the docs
