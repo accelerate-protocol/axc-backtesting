@@ -11,9 +11,7 @@ RUN pip install --no-cache-dir --break-system-packages mystmd
 
 # Copy source files
 COPY source.md splitfile.py axc.png ./
-RUN mkdir en zh
-COPY axc.png ./en/
-COPY axc.png ./zh/
+RUN mkdir en zh ;  cp axc.png ./en ; cp axc.png ./zh
 
 # Split source into language directories
 RUN ./splitfile.py source.md --delimiter "%%" --overwrite --lang en && \

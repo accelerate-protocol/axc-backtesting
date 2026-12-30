@@ -6,6 +6,6 @@ services:
       environment:
          - GIT_BRANCH=${GIT_BRANCH:-main}
       ports:
-         - 3003:3000
-         - 3004:3001
+         - 3100:3000
+         - 3101:3001
       restart: always
